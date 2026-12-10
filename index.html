@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAS Sistem Informasi — Simulasi & Latihan 75 Soal (Bab 9–14 & Valacich 3)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 400: '#818cf8',
+              500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 900: '#312e81'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseUrgent { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    .urgent-pulse { animation: pulseUrgent 0.7s infinite; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button onclick="App.goHome()" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-extrabold shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+          SI
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight leading-tight">MasterPrep UAS SI</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">75 Soal · Bab 9–14 Laudon &amp; Bab 3 Valacich</div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="App.goHome()" id="nav-home" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Beranda
+        </button>
+        <button onclick="App.openNotesModal()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          📖 Ringkasan Bab
+        </button>
+        <button onclick="App.openHistoryModal()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          📊 Riwayat
+        </button>
+        <button onclick="App.toggleTheme()" title="Ganti Tema Gelap/Terang" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 transition text-base">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="app-root" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <!-- STUDY NOTES DRAWER / MODAL -->
+  <div id="notes-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[86vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">📖 Ringkasan Cepat &amp; Rujukan Materi UAS</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Sumber: COMPREHENSIVE_UAS_STUDY_GUIDE_MIS.pdf &amp; SISTEM_INFORMASI_SESI UAS.pdf</p>
+        </div>
+        <button onclick="App.closeNotesModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center font-bold text-slate-500">✕</button>
+      </div>
+      <div id="notes-tabs" class="px-5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5 bg-slate-50 dark:bg-slate-950/50"></div>
+      <div id="notes-body" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- HISTORY MODAL -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">📊 Riwayat Simulasi &amp; Latihan</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Tersimpan otomatis di browser (localStorage)</p>
+        </div>
+        <button onclick="App.closeHistoryModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center font-bold text-slate-500">✕</button>
+      </div>
+      <div id="history-body" class="p-5 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- DATA & ENGINE SCRIPTS -->
+  <script src="data/questions_pg.js"></script>
+  <script src="data/questions_match.js"></script>
+  <script src="data/questions_short.js"></script>
+  <script src="data/study_notes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
